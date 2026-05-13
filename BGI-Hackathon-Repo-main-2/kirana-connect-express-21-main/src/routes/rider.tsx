@@ -104,7 +104,7 @@ function RiderHome() {
           customerPos={[displayOrders[0].address.lat || 28.4610, displayOrders[0].address.lng || 77.0290]}
           status={displayOrders[0].status}
         />
-      </div>>
+      </div>
       </div>
 
       <div>
