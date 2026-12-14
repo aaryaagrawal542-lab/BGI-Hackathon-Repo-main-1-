@@ -1,11 +1,23 @@
+
 import mongoose from 'mongoose';
 
 export const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/nearcart');
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+      throw new Error('MONGODB_URI is missing');
+    }
+
+    if (mongoose.connection.readyState === 1) {
+      return;
+    }
+
+    await mongoose.connect(uri);
+
+    console.log('MongoDB Connected Successfully');
   } catch (error) {
-    console.error(`Error connecting to MongoDB: ${error}`);
-    console.log('Backend will continue without MongoDB (falling back to mock data where applicable)');
+    console.error('MongoDB Connection Error:', error);
+    throw error;
   }
 };
